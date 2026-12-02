@@ -443,7 +443,7 @@ text-transform:uppercase;color:var(--k-accent);text-align:center;font-family:ui-
   <div class="wrap">
     <div class="brand"></div>
     <p></p>
-    <p class="foot-note">I hope it’s a great experience<span id=""></span></p>
+    <p class="foot-note">I hope it’s a great experience<span id="year"></span></p>
   </div>
 </footer>
 </div>
@@ -531,7 +531,7 @@ document.querySelectorAll('.qa .q').forEach(function(q){
   });
 });
 
-$('year').textContent=new Date().getFullYear();
+var yr=$('year');if(yr)yr.textContent=new Date().getFullYear();
 
 /* wall (static seeds, nothing leaves the page) */
 var SEED_WALL=[
