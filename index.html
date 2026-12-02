@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMORET — little love letters, sealed and sent</title>
+<script>
+(function(){try{var t=localStorage.getItem('am-theme');var q=/[?&]theme=(dark|light)/.exec(location.search);if(q){t=q[1];}if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+<style>
+html[data-theme="dark"]{
+  --bg:#170f16; --bg2:#201521; --bg3:#2a1a2b; --ink:#f6ebe3; --muted:#c0a6b2;
+  --accent:#e59db2; --accent2:#d9a86c; --line:rgba(229,157,178,.18);
+  --card:#211523; --card2:#291a2a; --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+html[data-theme="light"]{
+  --bg:#fbf3ed; --bg2:#f5e7dd; --bg3:#efe0d4; --ink:#3d2431; --muted:#87626f;
+  --accent:#b3455f; --accent2:#9c7434; --line:rgba(120,50,70,.18);
+  --card:#fffaf5; --card2:#f7ece3; --shadow:0 24px 60px rgba(120,60,70,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --fd:Didot,'Bodoni MT',Cochin,'Times New Roman',serif;
+  --fb:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --fm:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.65;overflow-x:hidden;transition:background .5s,color .5s}
+::selection{background:var(--accent);color:var(--bg)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.12}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;position:relative}
+.kicker{font-family:var(--fm);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.sec-head h2 em{font-style:italic;color:var(--accent)}
+.sec-sub{color:var(--muted);font-size:17px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vis{opacity:1;transform:none}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:28px}
+.brand{font-family:var(--fd);font-size:24px;letter-spacing:.14em;color:var(--ink)}
+.brand span{color:var(--accent);font-style:italic}
+.nav-links{display:flex;gap:22px;margin-inline-start:auto}
+.nav-links a{color:var(--muted);font-size:14px;transition:color .25s}
+.nav-links a:hover{color:var(--accent)}
+#themeBtn{margin-inline-start:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-family:var(--fm);font-size:11px;letter-spacing:.12em;padding:9px 15px;border-radius:99px;cursor:pointer;transition:border-color .25s,color .25s}
+#themeBtn:hover{border-color:var(--accent);color:var(--accent)}
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2}
+.eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+#hero h1{font-size:clamp(46px,7.4vw,96px);max-width:14ch}
+#hero h1 em{font-style:italic;color:var(--accent)}
+.lede{max-width:52ch;color:var(--muted);font-size:19px;margin:28px 0 38px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:var(--fm);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:16px 30px;border-radius:99px;transition:transform .3s,box-shadow .3s,background .3s,color .3s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:var(--bg);font-weight:700}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap}
+.stat .num{font-family:var(--fd);font-size:40px;color:var(--accent)}
+.stat .lbl{font-family:var(--fm);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:38px 32px;transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-6px);border-color:var(--accent)}
+.step-num{font-family:var(--fd);font-style:italic;font-size:46px;color:var(--accent2);margin-bottom:18px}
+.step h3{font-size:25px;margin-bottom:12px}
+.step p{color:var(--muted);font-size:15px}
+/* stationery styles */
+#styles{background:var(--bg2)}
+.styles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.style-card{border-radius:22px;padding:26px;border:1px solid var(--line);background:var(--card);transition:transform .35s}
+.style-card:hover{transform:translateY(-6px)}
+.swatch{height:150px;border-radius:14px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-style:italic;font-size:30px}
+.sw-velvet{background:linear-gradient(135deg,#3a1220,#5c1f33);color:#e8c9a0}
+.sw-blush{background:linear-gradient(135deg,#f9dfe5,#f3c3cf);color:#8a2f47}
+.sw-noir{background:linear-gradient(135deg,#101013,#26262e);color:#d9b36c}
+.sw-botanical{background:linear-gradient(135deg,#e9f0e2,#d3e2cc);color:#2f5233}
+.style-card h3{font-size:22px;margin-bottom:8px}
+.style-card p{color:var(--muted);font-size:14px}
+/* wall */
+.wall-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent2);margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .3s}
+.note:hover{transform:translateY(-4px)}
+.note-bar{position:absolute;top:0;left:0;right:0;height:5px}
+.nb-velvet{background:#8a2f47}.nb-blush{background:#e59db2}.nb-noir{background:#3a3a44}.nb-botanical{background:#5c7a52}
+.note-msg{font-family:var(--fd);font-style:italic;font-size:18px;line-height:1.5;margin:8px 0 16px}
+.note-meta{font-family:var(--fm);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+#wallNote{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:14px;padding:22px;margin-top:8px}
+/* samples */
+#samples{background:var(--bg2)}
+.sample{max-width:760px;margin:0 auto 54px;text-align:center}
+.sample blockquote{font-family:var(--fd);font-style:italic;font-size:clamp(22px,3vw,30px);line-height:1.5}
+.sample blockquote span{color:var(--accent)}
+.sample cite{display:block;margin-top:18px;font-family:var(--fm);font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+/* why */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+@media(max-width:820px){.why-grid{grid-template-columns:1fr}}
+.why-list{list-style:none}
+.why-list li{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:18px}
+.why-list li::before{content:"✳";color:var(--accent2);font-size:18px;line-height:1.6}
+.why-list b{font-family:var(--fd);font-weight:400;font-size:19px;display:block;margin-bottom:4px}
+.why-list p{color:var(--muted);font-size:14px}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.counter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;text-align:center}
+.counter .num{font-family:var(--fd);font-size:44px;color:var(--accent)}
+.counter .lbl{font-family:var(--fm);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+/* compose */
+#compose{background:var(--bg2)}
+.compose-card{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:46px;box-shadow:var(--shadow)}
+@media(max-width:560px){.compose-card{padding:30px 22px}}
+.f-row{margin-bottom:22px}
+.f-row label{display:block;font-family:var(--fm);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.f-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.f-2{grid-template-columns:1fr}}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:var(--fb);font-size:16px;padding:14px 16px;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+.check{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin:4px 0 22px;cursor:pointer}
+.check input{width:auto;accent-color:var(--accent)}
+#sealBtn{width:100%;border:none}
+#sealBtn:disabled{opacity:.55;cursor:wait;transform:none}
+#formNote{margin-top:14px;font-size:14px;color:var(--accent);min-height:20px;text-align:center}
+#success{margin-top:26px;border:1px solid var(--accent);border-radius:16px;padding:26px;text-align:center;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+#success.hidden{display:none}
+#success h3{font-size:24px;margin-bottom:10px}
+#success p{color:var(--muted);font-size:14px;margin-bottom:14px}
+#keepLink{font-family:var(--fm);font-size:13px;word-break:break-all}
+/* faq */
+.qa{border-bottom:1px solid var(--line)}
+.qa .q{width:100%;background:none;border:none;color:var(--ink);font-family:var(--fd);font-size:21px;text-align:left;padding:26px 0;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.qa .q::after{content:"+";color:var(--accent);font-size:26px;transition:transform .3s}
+.qa.open .q::after{transform:rotate(45deg)}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);font-size:15px}
+.qa.open .a{max-height:220px}
+.qa .a p{padding-bottom:24px;max-width:70ch}
+/* footer */
+footer{border-top:1px solid var(--line);padding:54px 0 40px;text-align:center}
+footer .brand{font-size:30px}
+footer p{color:var(--muted);font-size:13px;margin-top:12px}
+.foot-note{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+@media(max-width:760px){.nav-links{display:none}section{padding:80px 0}.hero-stats{gap:28px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#hero">AMORET<span>.</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#styles">Stationery</a>
+      <a href="#wall">The wall</a>
+      <a href="#samples">Letters</a>
+      <a href="#compose">Write yours</a>
+    </div>
+    <button id="themeBtn" type="button">light</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <canvas id="petals"></canvas>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">a letter atelier, for feelings</p>
+    <h1 class="reveal">Say it in ink, <em>not in passing</em></h1>
+    <p class="lede reveal">Some things don't belong in a chat bubble. Write the letter you keep putting off, we seal it, dress it in real stationery, and hand you a little link worth sending to the one person who should read it</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="#compose">Write yours</a>
+      <a class="btn btn-ghost" href="#wall">Peek at the wall</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><div class="num" id="sealCount" data-fallback="12840">12840</div><div class="lbl">letters sealed</div></div>
+      <div class="stat"><div class="num" data-count="41">0</div><div class="lbl">countries reached</div></div>
+      <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">marriage proposals, so far</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">how it works</p>
+      <h2>Three small steps between you and <em>the good kind of tears</em></h2>
+      <p class="sec-sub">No account, no app, no awkward signup. You write, we do the pretty part</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Write it out</h3>
+        <p>Don't overthink the opening line, nobody's first draft is poetry. Tell them the thing. The small, true, slightly embarrassing thing</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>We seal it</h3>
+        <p>Pick a stationery, press the wax, and your words get dressed like they're going somewhere important. Because they are</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Send the link</h3>
+        <p>You get one small URL. Drop it in their messages at 1am, or at noon like a normal person. Either way, it lands different</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">the stationery shelf</p>
+      <h2>Four ways to <em>look like you tried</em></h2>
+      <p class="sec-sub">Each letter gets its own keepsake page. This is the wardrobe</p>
+    </div>
+    <div class="styles-grid">
+      <div class="style-card reveal">
+        <div class="swatch sw-velvet">For you</div>
+        <h3>Velvet</h3>
+        <p>Deep red, candlelight gold. For the dramatic confession you've rehearsed in the shower forty times</p>
+      </div>
+      <div class="style-card reveal">
+        <div class="swatch sw-blush">Hi, you</div>
+        <h3>Blush</h3>
+        <p>Soft pink on warm paper. Sweet without the sugar crash, good for first letters and apologies alike</p>
+      </div>
+      <div class="style-card reveal">
+        <div class="swatch sw-noir">Always</div>
+        <h3>Noir</h3>
+        <p>Black tie, gold ink. When the message is short and serious and you mean every single word of it</p>
+      </div>
+      <div class="style-card reveal">
+        <div class="swatch sw-botanical">My dear</div>
+        <h3>Botanical</h3>
+        <p>Pressed-flower green on cream. For slow love, morning love, the kind that remembers how they take their tea</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wall">
+  <div class="wrap">
+    <p class="wall-badge reveal"><span class="dot"></span> live from the letterbox</p>
+    <div class="sec-head reveal">
+      <h2>The wall <em>of whispers</em></h2>
+      <p class="sec-sub">Real letters people chose to leave in the window. Names shortened by their authors, feelings left full size</p>
+    </div>
+    <div class="wall-grid" id="wallGrid"></div>
+    <p id="wallNote" hidden>The wall is quiet right now because the little letterbox server is asleep. Wake it with <b>node server.js</b> and the letters will wander back in</p>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+      <p class="kicker">from the archive</p>
+      <h2>Letters that <em>actually got sent</em></h2>
+    </div>
+    <div class="sample reveal">
+      <blockquote>"You laugh at your own jokes before the punchline and I've decided I'm going to love you <span>for the rest of my life</span> because of it"</blockquote>
+      <cite>sealed in velvet · sent to Aswan</cite>
+    </div>
+    <div class="sample reveal">
+      <blockquote>"I'm sorry about Tuesday. And Wednesday. The lasagna was good though, <span>you have to admit the lasagna was good</span>"</blockquote>
+      <cite>sealed in blush · an apology, accepted</cite>
+    </div>
+    <div class="sample reveal">
+      <blockquote>"Four years of sharing a desk and I still get nervous when you <span>borrow my pens</span>. Marry me before I run out of them"</blockquote>
+      <cite>sealed in noir · she said yes</cite>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">why a letter</p>
+      <h2>Because "hey" is not <em>a love language</em></h2>
+    </div>
+    <div class="why-grid">
+      <ul class="why-list">
+        <li class="reveal"><div><b>It can't be skimmed</b><p>A letter asks for a whole minute of their life, and somehow they give it. Every time</p></div></li>
+        <li class="reveal"><div><b>It keeps</b><p>Chats scroll away. A sealed link gets bookmarked, reopened at bad moments, reread on anniversaries</p></div></li>
+        <li class="reveal"><div><b>It's brave, but gently</b><p>Writing gives you room to say the true thing without watching their face while you do it</p></div></li>
+        <li class="reveal"><div><b>Effort is the message</b><p>Nobody is moved by a forwarded meme. Two paragraphs in your own words will beat it every single time</p></div></li>
+      </ul>
+      <div class="counters">
+        <div class="counter reveal"><div class="num" id="sealCount2" data-count="12840">0</div><div class="lbl">letters sealed</div></div>
+        <div class="counter reveal"><div class="num" data-count="3100">0</div><div class="lbl">replies that started with "I cried"</div></div>
+        <div class="counter reveal"><div class="num" data-count="64">0</div><div class="lbl">cities on the map tonight</div></div>
+        <div class="counter reveal"><div class="num" data-count="1">0</div><div class="lbl">letter you haven't written yet</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compose">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+      <p class="kicker">the writing desk</p>
+      <h2>Go on, <em>write it</em></h2>
+      <p class="sec-sub">Ten honest sentences beat a hundred clever ones</p>
+    </div>
+    <div class="compose-card reveal">
+      <form id="letterForm" novalidate>
+        <div class="f-2">
+          <div class="f-row">
+            <label for="toName">To</label>
+            <input id="toName" name="to" maxlength="60" placeholder="the person's name, or your nickname for them" required>
+          </div>
+          <div class="f-row">
+            <label for="fromName">From</label>
+            <input id="fromName" name="from" maxlength="60" placeholder="you, or a mystery admirer" required>
+          </div>
+        </div>
+        <div class="f-row">
+          <label for="style">Stationery</label>
+          <select id="style" name="style">
+            <option value="velvet">Velvet — deep red, candlelight</option>
+            <option value="blush">Blush — soft pink, warm paper</option>
+            <option value="noir">Noir — black tie, gold ink</option>
+            <option value="botanical">Botanical — pressed green, cream</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <label for="message">The letter</label>
+          <textarea id="message" name="message" maxlength="1200" placeholder="Start with the small true thing. The rest writes itself" required></textarea>
+        </div>
+        <label class="check"><input type="checkbox" id="public" checked> leave a copy on the Wall of Whispers (you can keep it just between you two by unticking this)</label>
+        <button class="btn btn-primary" id="sealBtn" type="submit">Seal my letter</button>
+        <p id="formNote"></p>
+      </form>
+      <div id="success" class="hidden">
+        <h3>Your letter is sealed</h3>
+        <p>This is the link to send them. It only opens for whoever you give it to</p>
+        <a id="keepLink" href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">fair questions</p>
+      <h2>Asked at the counter, <em>answered honestly</em></h2>
+    </div>
+    <div class="qa reveal">
+      <button class="q" type="button">Does it cost anything?</button>
+      <div class="a"><p>No. Feelings are hard enough without a checkout page. This little atelier runs on goodwill and far too much tea</p></div>
+    </div>
+    <div class="qa reveal">
+      <button class="q" type="button">Can they write back?</button>
+      <div class="a"><p>The keepsake page has no reply box on purpose. They know where to find you. A letter should start a conversation, not host one</p></div>
+    </div>
+    <div class="qa reveal">
+      <button class="q" type="button">What if I regret sending it?</button>
+      <div class="a"><p>Then it worked. Every worthwhile letter is a small act of regret-risking. Breathe, they already read it twice</p></div>
+    </div>
+    <div class="qa reveal">
+      <button class="q" type="button">Do you read the letters?</button>
+      <div class="a"><p>No. The letterbox is a machine, not a person, and the wall only shows what writers choose to leave there. Your sealed link stays between you and them</p></div>
+    </div>
+    <div class="qa reveal">
+      <button class="q" type="button">How long does the link live?</button>
+      <div class="a"><p>As long as this little server keeps running. Some things should at least try to be permanent</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">AMORET<span style="color:var(--accent)">.</span></div>
+    <p>Little love letters, sealed and sent. Made slowly, for people who still feel things on purpose</p>
+    <p class="foot-note">est. tonight · runs on localhost:3000 · <span id="year"></span></p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var root=document.documentElement;
+
+/* theme */
+var tBtn=$('themeBtn');
+function paintBtn(){tBtn.textContent=root.getAttribute('data-theme')==='dark'?'light':'dark';}
+paintBtn();
+tBtn.addEventListener('click',function(){
+  var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',t);
+  try{localStorage.setItem('am-theme',t);}catch(e){}
+  paintBtn(); initPetals();
+});
+
+/* petals canvas */
+var cv=$('petals'),ctx=cv.getContext('2d'),pets=[],W=0,H=0;
+function css(v){return getComputedStyle(root).getPropertyValue(v).trim();}
+function size(){var h=$('hero');W=cv.width=h.clientWidth;H=cv.height=h.clientHeight;}
+function initPetals(){
+  size();pets=[];
+  var n=Math.max(18,Math.floor(W/46));
+  for(var i=0;i<n;i++){
+    pets.push({x:Math.random()*W,y:Math.random()*H,r:4+Math.random()*9,
+      vy:.25+Math.random()*.55,vx:(Math.random()-.5)*.35,rot:Math.random()*6.28,vr:(Math.random()-.5)*.012,
+      a:.12+Math.random()*.3,star:Math.random()<.22});
+  }
+}
+function petal(p,col,spark){
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;
+  if(p.star){ctx.fillStyle=spark;ctx.beginPath();ctx.arc(0,0,1.6,0,6.29);ctx.fill();}
+  else{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,-p.r);
+    ctx.bezierCurveTo(p.r*.9,-p.r*.6,p.r*.7,p.r*.8,0,p.r);
+    ctx.bezierCurveTo(-p.r*.7,p.r*.8,-p.r*.9,-p.r*.6,0,-p.r);ctx.fill();}
+  ctx.restore();
+}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  var col=css('--accent')||'#e59db2',spark=css('--accent2')||'#d9a86c';
+  for(var i=0;i<pets.length;i++){var p=pets[i];
+    p.y-=p.vy;p.x+=p.vx;p.rot+=p.vr;
+    if(p.y<-16){p.y=H+16;p.x=Math.random()*W;}
+    if(p.x<-16)p.x=W+16;else if(p.x>W+16)p.x=-16;
+    petal(p,col,spark);
+  }
+  requestAnimationFrame(tick);
+}
+window.addEventListener('resize',size);
+initPetals();tick();
+
+/* reveals */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* counters */
+function animateNum(el,target){
+  var t0=null,dur=1400;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);
+    el.textContent=Math.round(target*(1-Math.pow(1-k,3))).toLocaleString('en-US');
+    if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var cio=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){cio.unobserve(e.target);
+    animateNum(e.target,parseInt(e.target.getAttribute('data-count'),10));}});
+},{threshold:.4});
+document.querySelectorAll('.num[data-count]').forEach(function(el){cio.observe(el);});
+
+/* faq */
+document.querySelectorAll('.qa .q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var box=q.parentElement,open=box.classList.contains('open');
+    document.querySelectorAll('.qa.open').forEach(function(o){o.classList.remove('open');});
+    if(!open)box.classList.add('open');
+  });
+});
+
+$('year').textContent=new Date().getFullYear();
+
+/* wall + api */
+var BASE_SEALED=12840;
+function ago(ts){
+  var s=(Date.now()-new Date(ts).getTime())/1000;
+  if(s<3600)return 'just now';
+  if(s<86400)return Math.floor(s/3600)+'h ago';
+  return Math.floor(s/86400)+'d ago';
+}
+function renderWall(list){
+  var g=$('wallGrid');g.innerHTML='';
+  list.forEach(function(L){
+    var card=document.createElement('div');card.className='note';
+    var bar=document.createElement('div');bar.className='note-bar nb-'+L.style;card.appendChild(bar);
+    var msg=document.createElement('div');msg.className='note-msg';
+    var m=L.message||'';if(m.length>170)m=m.slice(0,167)+'…';
+    msg.textContent='“'+m+'”';card.appendChild(msg);
+    var meta=document.createElement('div');meta.className='note-meta';
+    meta.textContent='To '+L.to+' — from '+L.from+' · '+ago(L.ts);card.appendChild(meta);
+    g.appendChild(card);
+  });
+  $('wallNote').hidden=list.length>0;
+}
+function loadWall(){
+  fetch('/api/letters').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    renderWall(d.letters||[]);
+    var sc=BASE_SEALED+(d.total||0);
+    $('sealCount').textContent=sc.toLocaleString('en-US');
+    var c2=$('sealCount2');c2.setAttribute('data-count',sc);
+    if(c2.textContent!=='0')c2.textContent=sc.toLocaleString('en-US');
+  }).catch(function(){
+    $('wallGrid').innerHTML='';
+    $('wallNote').hidden=false;
+  });
+}
+
+/* form */
+var form=$('letterForm');
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var note=$('formNote');note.textContent='';
+  var to=$('toName').value.trim(),from=$('fromName').value.trim(),
+      style=$('style').value,msg=$('message').value.trim(),pub=$('public').checked;
+  if(!to||!from){note.textContent='A letter needs a to and a from, even a mysterious one';return;}
+  if(msg.length<10){note.textContent='Give it a little more than that, they deserve a full sentence or two';return;}
+  var btn=$('sealBtn');btn.disabled=true;btn.textContent='Sealing…';
+  fetch('/api/letters',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({to:to,from:from,style:style,message:msg,public:pub})})
+  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+  .then(function(res){
+    btn.disabled=false;btn.textContent='Seal my letter';
+    if(!res.ok){note.textContent=res.d.error||'The wax would not set. Try again';return;}
+    var box=$('success');box.classList.remove('hidden');
+    var a=$('keepLink');a.href=res.d.url;a.textContent=location.origin+res.d.url;
+    form.reset();$('public').checked=true;
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+    loadWall();
+  })
+  .catch(function(){
+    btn.disabled=false;btn.textContent='Seal my letter';
+    note.textContent='The letterbox server seems asleep. Start it with node server.js, your words are safe in the box above';
+  });
+});
+
+loadWall();
+})();
+</script>
+</body>
+</html>
